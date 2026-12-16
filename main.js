@@ -4,6 +4,7 @@
   const serviceDropdown = document.querySelector('.service-dropdown');
   const serviceButton = document.querySelector('.service-dropdown-trigger');
   const serviceMenu = document.querySelector('.service-dropdown-menu');
+  let hoverCloseTimer;
 
   if (menuButton && links) {
     menuButton.addEventListener('click', () => {
@@ -13,24 +14,39 @@
     });
   }
   if (serviceButton && serviceDropdown && serviceMenu) {
+    const setServiceMenu = (open) => {
+      serviceButton.setAttribute('aria-expanded', String(open));
+      serviceDropdown.classList.toggle('open', open);
+      serviceMenu.hidden = !open;
+    };
+    const cancelHoverClose = () => window.clearTimeout(hoverCloseTimer);
+    const scheduleHoverClose = () => {
+      if (!window.matchMedia('(hover: hover) and (min-width: 761px)').matches) return;
+      cancelHoverClose();
+      hoverCloseTimer = window.setTimeout(() => setServiceMenu(false), 250);
+    };
     serviceButton.addEventListener('click', () => {
-      const open = serviceButton.getAttribute('aria-expanded') === 'true';
-      serviceButton.setAttribute('aria-expanded', String(!open));
-      serviceDropdown.classList.toggle('open', !open);
-      serviceMenu.hidden = open;
+      setServiceMenu(serviceButton.getAttribute('aria-expanded') !== 'true');
+    });
+    serviceDropdown.addEventListener('mouseenter', () => {
+      cancelHoverClose();
+      if (window.matchMedia('(hover: hover) and (min-width: 761px)').matches) setServiceMenu(true);
+    });
+    serviceDropdown.addEventListener('mouseleave', scheduleHoverClose);
+    serviceMenu.addEventListener('mouseenter', cancelHoverClose);
+    serviceMenu.addEventListener('mouseleave', scheduleHoverClose);
+    serviceDropdown.addEventListener('focusin', () => setServiceMenu(true));
+    serviceDropdown.addEventListener('focusout', (event) => {
+      if (!serviceDropdown.contains(event.relatedTarget)) setServiceMenu(false);
     });
     document.addEventListener('click', (event) => {
       if (!serviceDropdown.contains(event.target)) {
-        serviceButton.setAttribute('aria-expanded', 'false');
-        serviceDropdown.classList.remove('open');
-        serviceMenu.hidden = true;
+        setServiceMenu(false);
       }
     });
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
-        serviceButton.setAttribute('aria-expanded', 'false');
-        serviceDropdown.classList.remove('open');
-        serviceMenu.hidden = true;
+        setServiceMenu(false);
         serviceButton.focus();
       }
     });
@@ -38,9 +54,7 @@
   document.querySelectorAll('.service-dropdown-link').forEach((link) => {
     link.addEventListener('click', () => {
       if (serviceButton && serviceMenu && serviceDropdown) {
-        serviceButton.setAttribute('aria-expanded', 'false');
-        serviceMenu.hidden = true;
-        serviceDropdown.classList.remove('open');
+        setServiceMenu(false);
       }
     });
   });
