@@ -1,10 +1,26 @@
 (() => {
   const menuButton = document.querySelector('.menu-toggle');
   const links = document.querySelector('.navlinks');
+  const nav = document.querySelector('.nav');
+  const floatingWhatsApp = document.querySelector('.floating-whatsapp');
+  const mobileViewport = window.matchMedia('(max-width: 760px)');
   const serviceDropdown = document.querySelector('.service-dropdown');
   const serviceButton = document.querySelector('.service-dropdown-trigger');
   const serviceMenu = document.querySelector('.service-dropdown-menu');
   let hoverCloseTimer;
+
+  const placeWhatsAppForViewport = () => {
+    if (!nav || !floatingWhatsApp) return;
+    if (mobileViewport.matches) {
+      if (floatingWhatsApp.parentElement !== nav) nav.append(floatingWhatsApp);
+      document.body.classList.add('mobile-whatsapp-ready');
+    } else {
+      if (floatingWhatsApp.parentElement !== document.body) document.body.append(floatingWhatsApp);
+      document.body.classList.remove('mobile-whatsapp-ready');
+    }
+  };
+  placeWhatsAppForViewport();
+  mobileViewport.addEventListener('change', placeWhatsAppForViewport);
 
   if (menuButton && links) {
     menuButton.addEventListener('click', () => {
