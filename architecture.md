@@ -13,7 +13,7 @@
 - Paleta: azul-marinho como estabilidade técnica, azul-claro como ar/limpeza, branco e tons neutros para espaço e contraste.
 - Layout: cabeçalho horizontal, hero amplo com fotografia de climatização em ambiente realista, seção de serviços, provas de confiança, explicações e contatos; páginas internas com breadcrumb, título, imagem específica, conteúdo escaneável e CTA.
 - Elementos recorrentes: acentos curvos/linhas de fluxo de ar; pequenos pictogramas lineares; botão WhatsApp proeminente.
-- Interação: links simples, navegação acessível, menu móvel direto; animação sutil e respeitosa a `prefers-reduced-motion`.
+- Interação: links simples, navegação acessível e menu móvel direto; em telas estreitas, CTA do WhatsApp circular dentro de uma faixa fixa inferior opaca, com safe-area e espaço reservado para não encobrir conteúdo; animação sutil e respeitosa a `prefers-reduced-motion`.
 - Tipografia: sans-serif legível com escala clara entre H1, títulos de seção e corpo; carregar fontes do sistema/local para desempenho.
 - Marca: ameAr Climatização, serviço próximo e confiável para Porto Alegre e região; personalidade técnica, transparente e cuidadosa.
 - Voz: direta, útil e local, sem superlativos ou garantias de resultado/ranking. Exemplos: “Ar-condicionado em dia, com orientação técnica clara.” “Conte o que está acontecendo e solicite uma avaliação.”
