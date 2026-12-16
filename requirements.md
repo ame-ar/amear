@@ -1,7 +1,7 @@
 # Requisitos do site ameAr Climatização
 
 ## Objetivo
-Criar um site institucional inspirado na estrutura e experiência do endereço https://www.amearcondicionado.com.br/, com identidade e conteúdo refinados, foco em pedidos de orçamento e melhor descoberta orgânica local.
+Criar um site institucional inspirado na estrutura e experiência do endereço https://www.amearcondicionado.com.br/, reproduzindo a identidade visual, logo, imagens e estrutura do site atual, com foco em pedidos de orçamento. A página inicial deve permanecer fiel ao site de referência; a expansão principal é criar uma página por serviço.
 
 ## Conteúdo e navegação
 - Página inicial com apresentação da empresa, chamada de contato e quatro destaques de serviço: manutenção; limpeza e higienização; instalação; PMOC e laudo técnico.
@@ -17,6 +17,6 @@ Criar um site institucional inspirado na estrutura e experiência do endereço h
 - Layout responsivo, acessível por teclado e com boa legibilidade.
 
 ## Design e plataforma
-- Inspirar-se no site de referência sem copiar integralmente seu texto ou imagem.
-- Estética de climatização contemporânea, confiável e profissional; identidade visual coesa, chamadas claras e navegação simples.
+- Reproduzir com fidelidade a identidade visual e a estrutura do site de referência, reutilizando o logo e as imagens originais acessíveis no site.
+- Não propor uma nova direção de marca nem reorganizar a página inicial sem solicitação. Alterar os textos apenas quando necessário para SEO e conteúdo exclusivo nas páginas de serviço.
 - Site estático público sem conta, servidor de aplicação ou banco de dados; preview pelo runtime Webdev.
