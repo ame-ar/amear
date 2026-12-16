@@ -16,7 +16,7 @@ Criar um site institucional inspirado na estrutura e experiência do endereço h
 - Conteúdo em português brasileiro, útil e específico para intenção local e serviço; sem promessas de ranking garantido nem alegações factuais inventadas.
 - Títulos, descrições, headings, canonical/Open Graph quando origem pública real estiver configurada, dados estruturados coerentes, links internos e alt text descritivo.
 - Favicon na URL deve usar o símbolo original da logo ameAr.
-- Incluir na página inicial uma faixa clicável de avaliação Google no estilo da referência, apontando ao perfil compartilhado, e disponibilizar o link também nos rodapés das páginas. A página oficial da ameAr informa nota 5,0/5 no Google; exibir essa nota sem quantidade de avaliações, que não foi confirmada.
+- Incluir na página inicial um cartão compacto clicável de avaliação Google no estilo da referência, apontando ao perfil compartilhado, e disponibilizar o link também nos rodapés das páginas. A página oficial da ameAr informa nota 5,0/5 no Google; exibir essa nota sem quantidade de avaliações, que não foi confirmada.
 - HTML inicial com conteúdo significativo, URLs legíveis, rotas amigáveis, sitemap.xml, robots.txt e manifesto de rotas.
 - Imagens adequadas aos serviços, dimensionadas/comprimidas para web e com nomes e textos alternativos úteis.
 - Layout responsivo, acessível por teclado e com boa legibilidade.
