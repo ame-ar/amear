@@ -1,10 +1,11 @@
 # Arquitetura e direção visual — ameAr Climatização
 
 ## Arquitetura
-- Site estático em HTML semântico, CSS e JavaScript leve, sem dependências de aplicação, servidor ou banco de dados.
+- Site estático multipágina em HTML semântico, CSS e JavaScript leve, compilado pelo Vite para `dist/`; sem aplicação de servidor ou banco de dados.
 - Entradas estáticas: `/index.html`, `/servicos/manutencao/index.html`, `/servicos/limpeza-higienizacao/index.html`, `/servicos/instalacao/index.html` e `/servicos/pmoc-laudo-tecnico/index.html`.
 - Navegação por links HTML reais, conteúdo já presente no documento entregue, metadados declarados por página; evitar dependência de renderização client-side para indexação.
-- Recursos em `assets/`; documentos `sitemap.xml`, `robots.txt`, `manus-routes.json`; endereços canônicos e `og:url` só após confirmação/configuração de origem pública real.
+- Recursos em `assets/`, processados pelo Vite e preservados em `dist/assets/`; documentos `sitemap.xml`, `robots.txt`, `manus-routes.json` copiados para a saída estática. Deploy compatível com Vercel usando o preset Vite, `npm ci`, `npm run build` e saída `dist/`.
+- Endereços canônicos e `og:url` só após confirmação/configuração de origem pública real.
 
 ## Direção visual
 - Movimento: editorial técnico contemporâneo aplicado a serviços residenciais e comerciais de climatização.

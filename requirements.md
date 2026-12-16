@@ -25,3 +25,4 @@ Criar um site institucional inspirado na estrutura e experiência do endereço h
 - Reproduzir com fidelidade a identidade visual e a estrutura do site de referência, reutilizando o logo e as imagens originais acessíveis no site.
 - Não propor uma nova direção de marca nem reorganizar a página inicial sem solicitação. Alterar os textos apenas quando necessário para SEO e conteúdo exclusivo nas páginas de serviço.
 - Site estático público sem conta, servidor de aplicação ou banco de dados; preview pelo runtime Webdev.
+- Build multipágina com Vite para importar no Vercel usando Framework Preset `Vite`, `npm ci`, `npm run build` e diretório de saída `dist/`; manter todas as quatro rotas de serviço, imagens e documentos públicos de SEO na saída.
