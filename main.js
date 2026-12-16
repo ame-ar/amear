@@ -26,7 +26,7 @@
       hoverCloseTimer = window.setTimeout(() => setServiceMenu(false), 250);
     };
     serviceButton.addEventListener('click', () => {
-      setServiceMenu(serviceButton.getAttribute('aria-expanded') !== 'true');
+      setServiceMenu(true);
     });
     serviceDropdown.addEventListener('mouseenter', () => {
       cancelHoverClose();
