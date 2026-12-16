@@ -35,6 +35,15 @@
       }
     });
   }
+  document.querySelectorAll('.service-dropdown-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (serviceButton && serviceMenu && serviceDropdown) {
+        serviceButton.setAttribute('aria-expanded', 'false');
+        serviceMenu.hidden = true;
+        serviceDropdown.classList.remove('open');
+      }
+    });
+  });
   if (links && menuButton) {
     links.addEventListener('click', (event) => {
       if (event.target.closest('a')) {
