@@ -199,3 +199,31 @@
     text-align: center;
   }
 }
+
+
+/* WhatsApp no mobile: botão fixo no canto inferior, respeitando as áreas seguras. */
+@media (max-width: 760px) {
+  body:not(.mobile-whatsapp-ready) .floating-whatsapp {
+    visibility: visible;
+  }
+
+  .floating-whatsapp {
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: 48px;
+    height: 48px;
+  }
+
+  .floating-whatsapp .floating-whatsapp-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .floating-whatsapp .floating-whatsapp-label {
+    display: none;
+  }
+
+  .footer {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+}
