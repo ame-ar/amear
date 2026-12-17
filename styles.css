@@ -231,6 +231,10 @@
 
 /* No mobile, as fotos da hero passam para uma faixa panorâmica depois do conteúdo. */
 @media (max-width: 600px) {
+  .service-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
   .hero-photo,
   .service-hero-photo {
     height: clamp(150px, 33vw, 178px);
@@ -245,22 +249,13 @@
 
   .service-hero-photo {
     grid-row: auto;
+    grid-column: 1 / -1;
+    width: 100%;
   }
 
-  .hero-photo img {
-    object-position: center 30%;
-  }
-
+  .hero-photo img,
   .service-hero-photo img {
-    object-position: center 38%;
-  }
-
-  .service-hero-photo--installation {
-    height: clamp(160px, 40vw, 195px);
-  }
-
-  .service-hero-photo--installation img {
-    object-position: center 40%;
+    object-position: center 30%;
   }
 }
 
@@ -268,9 +263,5 @@
   .hero-photo,
   .service-hero-photo {
     height: clamp(125px, 33vw, 145px);
-  }
-
-  .service-hero-photo--installation {
-    height: clamp(150px, 40vw, 175px);
   }
 }
