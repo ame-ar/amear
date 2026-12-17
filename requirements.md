@@ -6,8 +6,8 @@ Criar um site institucional inspirado na estrutura e experiência do endereço h
 ## Conteúdo e navegação
 - Página inicial com apresentação da empresa, chamada de contato e quatro destaques de serviço: manutenção; limpeza e higienização; instalação; PMOC e laudo técnico.
 - Uma página própria, acessível por navegação interna, para cada um desses quatro serviços, com conteúdo mais extenso e exclusivo.
-- Manter referência de atendimento somente em Porto Alegre, nome ameAr Climatização e telefone (51) 99894-9850 e WhatsApp (51) 98542-1945, sujeitos a correção pelo usuário.
-- Incluir chamadas para orçamento por WhatsApp e contatos visíveis.
+- Manter referência de atendimento somente em Porto Alegre e nome ameAr Climatização. O único canal público de contato é o WhatsApp (51) 98542-1945; não exibir telefone, link de ligação nem propriedade de telefone nos dados estruturados.
+- Incluir chamadas para orçamento somente pelo WhatsApp.
 - Manter apenas um botão flutuante persistente do WhatsApp em todas as páginas, inspirado no botão do Lead Odonto Digital: círculo de 56 px no desktop, ícone, anel pulsante e rótulo no hover; o destino permanece o WhatsApp da ameAr. Em telas móveis, manter um círculo compacto (48 px) fixo no canto inferior direito, respeitar as safe areas e reservar espaço livre no final do rodapé para não encobrir seu conteúdo; preservar título e ações das páginas de serviço antes da foto e ajustar CTAs para telas estreitas.
 
 - No menu desktop, passar o cursor sobre “Serviços” deve abrir um painel lateral com os quatro serviços; a seta também abre/fecha esse painel e o texto mantém navegação para a seção da página inicial.
