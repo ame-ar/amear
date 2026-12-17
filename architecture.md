@@ -15,6 +15,6 @@
 - Elementos recorrentes: acentos curvos/linhas de fluxo de ar; pequenos pictogramas lineares; botão WhatsApp proeminente.
 - Interação: links simples, navegação acessível e menu móvel direto; em telas estreitas, manter o CTA do WhatsApp compacto e fixo no canto inferior direito, respeitando safe-area e reservando espaço no fim do rodapé; preservar o tamanho e a posição desktop; priorizar texto e ações antes das imagens nas páginas de serviço; animação sutil e respeitosa a `prefers-reduced-motion`.
 - Tipografia: sans-serif legível com escala clara entre H1, títulos de seção e corpo; carregar fontes do sistema/local para desempenho.
-- Marca: ameAr Climatização, serviço próximo e confiável para Porto Alegre e região; personalidade técnica, transparente e cuidadosa.
+- Marca: ameAr Climatização, serviço próximo e confiável para Porto Alegre; personalidade técnica, transparente e cuidadosa.
 - Voz: direta, útil e local, sem superlativos ou garantias de resultado/ranking. Exemplos: “Ar-condicionado em dia, com orientação técnica clara.” “Conte o que está acontecendo e solicite uma avaliação.”
 - Logo/ícone: wordmark tipográfico original simples, com símbolo abstrato de fluxo de ar; não inventar selo de certificação.
