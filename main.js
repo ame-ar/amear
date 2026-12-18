@@ -17,18 +17,18 @@
       gclid: params.get('gclid') || ''
     };
 
-    // sendBeacon é mais confiável quando o clique abre o WhatsApp e a página perde o foco.
-    const body = new URLSearchParams(payload).toString();
+    // JSON evita que o Apps Script descarte o corpo quando o clique abre o WhatsApp.
+    const body = JSON.stringify(payload);
     const sent = navigator.sendBeacon(
       leadsWebhookUrl,
-      new Blob([body], { type: 'application/x-www-form-urlencoded;charset=UTF-8' })
+      new Blob([body], { type: 'application/json' })
     );
     if (!sent) {
       void fetch(leadsWebhookUrl, {
         method: 'POST',
         mode: 'no-cors',
         redirect: 'manual',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+        headers: { 'Content-Type': 'application/json' },
         body,
         keepalive: true
       }).catch(() => {});
