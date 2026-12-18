@@ -17,15 +17,22 @@
       gclid: params.get('gclid') || ''
     };
 
-    // O webhook atual lê parâmetros de formulário; o modo manual evita um segundo GET após o 302 do Apps Script.
-    void fetch(leadsWebhookUrl, {
-      method: 'POST',
-      mode: 'no-cors',
-      redirect: 'manual',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-      body: new URLSearchParams(payload).toString(),
-      keepalive: true
-    }).catch(() => {});
+    // sendBeacon é mais confiável quando o clique abre o WhatsApp e a página perde o foco.
+    const body = new URLSearchParams(payload).toString();
+    const sent = navigator.sendBeacon(
+      leadsWebhookUrl,
+      new Blob([body], { type: 'application/x-www-form-urlencoded;charset=UTF-8' })
+    );
+    if (!sent) {
+      void fetch(leadsWebhookUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        redirect: 'manual',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+        body,
+        keepalive: true
+      }).catch(() => {});
+    }
   };
 
   document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => {
