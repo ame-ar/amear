@@ -17,12 +17,13 @@
       gclid: params.get('gclid') || ''
     };
 
-    // O modo no-cors permite registrar o clique sem bloquear ou alterar o destino do WhatsApp.
+    // O webhook atual lê parâmetros de formulário; o modo manual evita um segundo GET após o 302 do Apps Script.
     void fetch(leadsWebhookUrl, {
       method: 'POST',
       mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload),
+      redirect: 'manual',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+      body: new URLSearchParams(payload).toString(),
       keepalive: true
     }).catch(() => {});
   };
