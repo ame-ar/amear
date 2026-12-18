@@ -1,4 +1,36 @@
 (() => {
+  const leadsWebhookUrl = 'https://script.google.com/macros/s/AKfycbzXZs6s63qkm3KPYtw7J4Lp4gDuNz662kV87cUzDfTVURZURf7X1S5rBTWI2A7nRTRl/exec';
+
+  const trackWhatsAppLead = (link) => {
+    const params = new URLSearchParams(window.location.search);
+    const referrer = document.referrer || '';
+    const isGoogleReferrer = /(^|\.)google\.[^/]+/i.test(referrer);
+    const payload = {
+      nome: 'Lead via WhatsApp',
+      telefone: '',
+      pagina: window.location.href,
+      origem: 'WhatsApp',
+      palavraChave: params.get('utm_term') || '',
+      utmSource: params.get('utm_source') || (isGoogleReferrer ? 'google' : ''),
+      utmMedium: params.get('utm_medium') || (isGoogleReferrer ? 'organic' : ''),
+      utmCampaign: params.get('utm_campaign') || '',
+      gclid: params.get('gclid') || ''
+    };
+
+    // O modo no-cors permite registrar o clique sem bloquear ou alterar o destino do WhatsApp.
+    void fetch(leadsWebhookUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      keepalive: true
+    }).catch(() => {});
+  };
+
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => {
+    link.addEventListener('click', () => trackWhatsAppLead(link), { passive: true });
+  });
+
   const menuButton = document.querySelector('.menu-toggle');
   const links = document.querySelector('.navlinks');
   const serviceDropdown = document.querySelector('.service-dropdown');
