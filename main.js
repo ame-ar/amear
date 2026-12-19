@@ -5,11 +5,13 @@
     const params = new URLSearchParams(window.location.search);
     const referrer = document.referrer || '';
     const isGoogleReferrer = /(^|\.)google\.[^/]+/i.test(referrer);
+    const utmSource = (params.get('utm_source') || '').toLowerCase();
+    const origem = utmSource === 'google' || isGoogleReferrer ? 'Google' : 'WhatsApp';
     const payload = {
       nome: 'Lead via WhatsApp',
       telefone: '',
       pagina: window.location.href,
-      origem: 'WhatsApp',
+      origem,
       palavraChave: params.get('utm_term') || '',
       utmSource: params.get('utm_source') || (isGoogleReferrer ? 'google' : ''),
       utmMedium: params.get('utm_medium') || (isGoogleReferrer ? 'organic' : ''),
