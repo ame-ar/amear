@@ -4,17 +4,34 @@
   const trackWhatsAppLead = (link) => {
     const params = new URLSearchParams(window.location.search);
     const referrer = document.referrer || '';
-    const isGoogleReferrer = /(^|\.)google\.[^/]+/i.test(referrer);
-    const utmSource = (params.get('utm_source') || '').toLowerCase();
-    const origem = utmSource === 'google' || isGoogleReferrer ? 'Google' : 'WhatsApp';
+    const utmSourceRaw = (params.get('utm_source') || '').trim();
+    const utmSource = utmSourceRaw.toLowerCase();
+    const origemPorUtm = {
+      google: 'Google',
+      instagram: 'Instagram',
+      facebook: 'Facebook',
+      tiktok: 'TikTok',
+      youtube: 'YouTube',
+      whatsapp: 'WhatsApp'
+    };
+    const origemPorReferenciador = /(^|\.)google\./i.test(referrer)
+      ? 'Google'
+      : /(^|\.)instagram\.com/i.test(referrer)
+        ? 'Instagram'
+        : /(^|\.)facebook\.com/i.test(referrer)
+          ? 'Facebook'
+          : /(^|\.)tiktok\.com/i.test(referrer)
+            ? 'TikTok'
+            : 'Direto';
+    const origem = origemPorUtm[utmSource] || (utmSourceRaw ? utmSourceRaw : origemPorReferenciador);
     const payload = {
       nome: 'Lead via WhatsApp',
       telefone: '',
       pagina: window.location.href,
       origem,
       palavraChave: params.get('utm_term') || '',
-      utmSource: params.get('utm_source') || (isGoogleReferrer ? 'google' : ''),
-      utmMedium: params.get('utm_medium') || (isGoogleReferrer ? 'organic' : ''),
+      utmSource: utmSourceRaw || (origem !== 'Direto' ? origem.toLowerCase() : ''),
+      utmMedium: params.get('utm_medium') || (/google\./i.test(referrer) ? 'organic' : ''),
       utmCampaign: params.get('utm_campaign') || '',
       gclid: params.get('gclid') || ''
     };
