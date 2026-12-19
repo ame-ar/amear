@@ -21,14 +21,14 @@
     const body = new URLSearchParams(payload).toString();
     const sent = navigator.sendBeacon(
       leadsWebhookUrl,
-      new Blob([body], { type: 'application/x-www-form-urlencoded;charset=UTF-8' })
+      new Blob([body], { type: 'application/x-www-form-urlencoded' })
     );
     if (!sent) {
       void fetch(leadsWebhookUrl, {
         method: 'POST',
         mode: 'no-cors',
         redirect: 'manual',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body,
         keepalive: true
       }).catch(() => {});
