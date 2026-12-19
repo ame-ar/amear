@@ -17,18 +17,18 @@
       gclid: params.get('gclid') || ''
     };
 
-    // JSON evita que o Apps Script descarte o corpo quando o clique abre o WhatsApp.
-    const body = JSON.stringify(payload);
+    // O Web App do Apps Script redireciona a requisição; URL-encoded preserva o POST nesse fluxo.
+    const body = new URLSearchParams(payload).toString();
     const sent = navigator.sendBeacon(
       leadsWebhookUrl,
-      new Blob([body], { type: 'application/json' })
+      new Blob([body], { type: 'application/x-www-form-urlencoded;charset=UTF-8' })
     );
     if (!sent) {
       void fetch(leadsWebhookUrl, {
         method: 'POST',
         mode: 'no-cors',
         redirect: 'manual',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
         body,
         keepalive: true
       }).catch(() => {});
