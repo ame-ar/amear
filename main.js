@@ -6,16 +6,18 @@
     const referrer = document.referrer || '';
     const utmSourceRaw = (params.get('utm_source') || '').trim();
     const utmSource = utmSourceRaw.toLowerCase();
+    const utmMedium = (params.get('utm_medium') || '').toLowerCase();
+    const isGoogleReferrer = /(^|\.)google\./i.test(referrer);
     const origemPorUtm = {
-      google: 'Google',
+      google: utmMedium === 'organic' ? 'Orgânico' : 'Google',
       instagram: 'Instagram',
       facebook: 'Facebook',
       tiktok: 'TikTok',
       youtube: 'YouTube',
       whatsapp: 'WhatsApp'
     };
-    const origemPorReferenciador = /(^|\.)google\./i.test(referrer)
-      ? 'Google'
+    const origemPorReferenciador = isGoogleReferrer
+      ? 'Orgânico'
       : /(^|\.)instagram\.com/i.test(referrer)
         ? 'Instagram'
         : /(^|\.)facebook\.com/i.test(referrer)
@@ -31,7 +33,7 @@
       origem,
       palavraChave: params.get('utm_term') || '',
       utmSource: utmSourceRaw || (origem !== 'Direto' ? origem.toLowerCase() : ''),
-      utmMedium: params.get('utm_medium') || (/google\./i.test(referrer) ? 'organic' : ''),
+      utmMedium: params.get('utm_medium') || (isGoogleReferrer ? 'organic' : ''),
       utmCampaign: params.get('utm_campaign') || '',
       gclid: params.get('gclid') || ''
     };
