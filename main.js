@@ -1,5 +1,5 @@
 (() => {
-  const leadsWebhookUrl = 'https://script.google.com/macros/s/AKfycbzXZs6s63qkm3KPYtw7J4Lp4gDuNz662kV87cUzDfTVURZURf7X1S5rBTWI2A7nRTRl/exec';
+  const leadsWebhookUrl = 'https://script.google.com/macros/s/AKfycbzZYinwmpsd7ZYtbiWIimIIFbV0KYQ1Af9zs_hDDgaNWzCJqIDYOn67IVL1U70b3gjP/exec';
 
   const trackWhatsAppLead = (link) => {
     const params = new URLSearchParams(window.location.search);
